@@ -1,19 +1,17 @@
 class Solution {
 public:
     string removeDigit(string number, char digit) {
-        string ans="";
+        int idx=-1;
 
         for(int i=0;i<number.size();i++){
-
             if(number[i] == digit){
-                string temp = number.substr(0, i) + number.substr(i + 1);
+                idx=i;
 
-                if(temp > ans){
-                    ans = temp;
+                if(i+1 < number.size() && number[i] < number[i+1]){
+                    break;
                 }
             }
         }
-
-        return ans;
+        return (number.substr(0,idx) + number.substr(idx+1));
     }
 };
